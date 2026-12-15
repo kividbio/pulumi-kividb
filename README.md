@@ -125,6 +125,7 @@ The bridge is `github.com/pulumi/pulumi-terraform-bridge/v3/pkg/pf` (the Plugin 
 now part of the main bridge module).
 
 ```bash
+make converter_plugins # pinned aws/local/terraform plugins the doc-example converter maps through
 make schema            # bin/pulumi-tfgen-kividb -> provider/cmd/pulumi-resource-kividb/schema.json
 make provider          # bin/pulumi-resource-kividb
 make generate_sdks     # sdk/{nodejs,python,go,dotnet}
@@ -138,7 +139,7 @@ example:
 ```bash
 LDFLAGS="-X github.com/kividbio/pulumi-kividb/provider/pkg/version.Version=0.1.0-alpha.0+dev"
 (cd provider && go build -ldflags "$LDFLAGS" -o ../bin/pulumi-tfgen-kividb ./cmd/pulumi-tfgen-kividb)
-PULUMI_CONVERT=0 ./bin/pulumi-tfgen-kividb schema --out provider/cmd/pulumi-resource-kividb
+PULUMI_CONVERT=0 PULUMI_DISABLE_AUTOMATIC_PLUGIN_ACQUISITION=true ./bin/pulumi-tfgen-kividb schema --out provider/cmd/pulumi-resource-kividb
 (cd provider && go build -ldflags "$LDFLAGS" -o ../bin/pulumi-resource-kividb ./cmd/pulumi-resource-kividb)
 pulumi package gen-sdk provider/cmd/pulumi-resource-kividb/schema.json -o sdk --language nodejs
 ```
