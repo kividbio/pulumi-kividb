@@ -9,32 +9,38 @@ resource and data source there exists here with the same arguments, behaviour an
 
 ## Installing
 
-### Node.js (JavaScript/TypeScript)
-
-```bash
-npm install @kividbio/pulumi
-```
-
-### Python
-
-```bash
-pip install pulumi_kividb
-```
-
 ### Go
 
 ```bash
-go get github.com/kividbio/pulumi-kividb/sdk/go/kividb
+go get github.com/kividbio/pulumi-kividb/sdk@v0.1.0
 ```
 
-### .NET
+```go
+import "github.com/kividbio/pulumi-kividb/sdk/go/kividb"
+```
+
+### TypeScript/JavaScript, Python and .NET
+
+The npm (`@kividbio/pulumi`), PyPI (`pulumi_kividb`) and NuGet (`KiviDB.Pulumi`) packages are not
+published yet. Until they are, build the SDK from this repository at the release tag, with the
+version set so it asks for the matching plugin (see [Building](#building) for requirements):
 
 ```bash
-dotnet add package KiviDB.Pulumi
+git clone --branch v0.1.0 https://github.com/kividbio/pulumi-kividb && cd pulumi-kividb
+make PROVIDER_VERSION=0.1.0 build_nodejs   # then: npm install /path/to/pulumi-kividb/sdk/nodejs/bin
+make PROVIDER_VERSION=0.1.0 build_python   # then: pip install sdk/python/bin/dist/*.whl
+make PROVIDER_VERSION=0.1.0 build_dotnet   # then reference sdk/dotnet from your project
 ```
 
-The provider plugin (`pulumi-resource-kividb`) is downloaded automatically from this repository's
-GitHub releases the first time a program uses the package.
+### The provider plugin
+
+The plugin (`pulumi-resource-kividb`) is downloaded automatically from this repository's
+[GitHub releases](https://github.com/kividbio/pulumi-kividb/releases) the first time a program uses
+the package. To install it ahead of time:
+
+```bash
+pulumi plugin install resource kividb v0.1.0 --server github://api.github.com/kividbio/pulumi-kividb
+```
 
 ## Configuration
 
@@ -109,8 +115,7 @@ For what each argument does, see the Terraform provider documentation:
 ## Building
 
 Requirements: Go (the version in `provider/go.mod`; with `GOTOOLCHAIN=auto` an older Go fetches
-it), the Pulumi CLI, Node.js, Python 3.9+, the .NET 8 SDK, and the Terraform provider checkout
-described above.
+it), the Pulumi CLI, Node.js, Python 3.9+, and the .NET 8 SDK.
 
 The bridge is `github.com/pulumi/pulumi-terraform-bridge/v3/pkg/pf` (the Plugin Framework bridge,
 now part of the main bridge module).
