@@ -1,0 +1,5 @@
+{
+  "resource": true,
+  "name": "kividb",
+  "server": "github://api.github.com/kividbio/pulumi-kividb"
+}

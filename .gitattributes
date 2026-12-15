@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+sdk/**/* linguist-generated=true
+provider/cmd/pulumi-resource-kividb/schema.json linguist-generated=true
+provider/cmd/pulumi-resource-kividb/bridge-metadata.json linguist-generated=true

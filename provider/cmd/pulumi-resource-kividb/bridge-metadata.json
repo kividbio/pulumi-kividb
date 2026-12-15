@@ -1,0 +1,241 @@
+{
+    "auto-aliasing": {
+        "resources": {
+            "kividb_agent_memory_store": {
+                "current": "kividb:index/agentMemoryStore:AgentMemoryStore",
+                "fields": {
+                    "custom_types": {
+                        "maxItemsOne": false
+                    },
+                    "memory_types": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "kividb_alert_channel": {
+                "current": "kividb:index/alertChannel:AlertChannel",
+                "fields": {
+                    "roles": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "kividb_alert_rule": {
+                "current": "kividb:index/alertRule:AlertRule",
+                "fields": {
+                    "channel_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "kividb_context_agent_key": {
+                "current": "kividb:index/contextAgentKey:ContextAgentKey",
+                "fields": {
+                    "entities": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "kividb_context_model": {
+                "current": "kividb:index/contextModel:ContextModel",
+                "fields": {
+                    "entities": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "fields": {
+                                    "maxItemsOne": false
+                                },
+                                "relationships": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "tools": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "kividb_credit_reservation": {
+                "current": "kividb:index/creditReservation:CreditReservation"
+            },
+            "kividb_data_pipeline": {
+                "current": "kividb:index/dataPipeline:DataPipeline",
+                "fields": {
+                    "tables": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "columns": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "kividb_database_user": {
+                "current": "kividb:index/databaseUser:DatabaseUser"
+            },
+            "kividb_disk_snapshot": {
+                "current": "kividb:index/diskSnapshot:DiskSnapshot"
+            },
+            "kividb_export_destination": {
+                "current": "kividb:index/exportDestination:ExportDestination"
+            },
+            "kividb_export_destination_verification": {
+                "current": "kividb:index/exportDestinationVerification:ExportDestinationVerification"
+            },
+            "kividb_instance": {
+                "current": "kividb:index/instance:Instance",
+                "fields": {
+                    "private_replica_endpoints": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "kividb_instance_export": {
+                "current": "kividb:index/instanceExport:InstanceExport"
+            },
+            "kividb_instance_network": {
+                "current": "kividb:index/instanceNetwork:InstanceNetwork",
+                "fields": {
+                    "allowlist": {
+                        "maxItemsOne": false
+                    },
+                    "ports": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "kividb_kdb_snapshot": {
+                "current": "kividb:index/kdbSnapshot:KdbSnapshot"
+            },
+            "kividb_maintenance_window": {
+                "current": "kividb:index/maintenanceWindow:MaintenanceWindow",
+                "fields": {
+                    "planned": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "kividb_private_link": {
+                "current": "kividb:index/privateLink:PrivateLink",
+                "fields": {
+                    "allowed_principals": {
+                        "maxItemsOne": false
+                    },
+                    "ports": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "kividb_rest_api": {
+                "current": "kividb:index/restApi:RestApi"
+            },
+            "kividb_semantic_cache": {
+                "current": "kividb:index/semanticCache:SemanticCache"
+            },
+            "kividb_snapshot_schedule": {
+                "current": "kividb:index/snapshotSchedule:SnapshotSchedule"
+            }
+        },
+        "datasources": {
+            "kividb_audit_log_settings": {
+                "current": "kividb:index/getAuditLogSettings:getAuditLogSettings"
+            },
+            "kividb_client_certificates": {
+                "current": "kividb:index/getClientCertificates:getClientCertificates",
+                "fields": {
+                    "ca_certificates": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "kividb_cloud_account": {
+                "current": "kividb:index/getCloudAccount:getCloudAccount",
+                "fields": {
+                    "regions": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "kividb_cloud_accounts": {
+                "current": "kividb:index/getCloudAccounts:getCloudAccounts",
+                "fields": {
+                    "cloud_accounts": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "regions": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "kividb_credit_reservations": {
+                "current": "kividb:index/getCreditReservations:getCreditReservations",
+                "fields": {
+                    "reservations": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "kividb_disk_snapshots": {
+                "current": "kividb:index/getDiskSnapshots:getDiskSnapshots",
+                "fields": {
+                    "snapshots": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "kividb_instance": {
+                "current": "kividb:index/getInstance:getInstance",
+                "fields": {
+                    "private_replica_endpoints": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "kividb_kdb_snapshots": {
+                "current": "kividb:index/getKdbSnapshots:getKdbSnapshots",
+                "fields": {
+                    "snapshots": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "kividb_tls_ca_certificate": {
+                "current": "kividb:index/getTlsCaCertificate:getTlsCaCertificate"
+            }
+        }
+    },
+    "auto-settings": {},
+    "default-resource-schema-fixups": {
+        "resources": {
+            "kividb_agent_memory_store": {},
+            "kividb_alert_channel": {},
+            "kividb_alert_rule": {},
+            "kividb_context_agent_key": {},
+            "kividb_context_model": {},
+            "kividb_credit_reservation": {},
+            "kividb_data_pipeline": {},
+            "kividb_database_user": {},
+            "kividb_disk_snapshot": {},
+            "kividb_export_destination": {},
+            "kividb_export_destination_verification": {},
+            "kividb_instance": {},
+            "kividb_instance_export": {},
+            "kividb_instance_network": {},
+            "kividb_kdb_snapshot": {},
+            "kividb_maintenance_window": {},
+            "kividb_private_link": {},
+            "kividb_rest_api": {},
+            "kividb_semantic_cache": {},
+            "kividb_snapshot_schedule": {}
+        }
+    }
+}

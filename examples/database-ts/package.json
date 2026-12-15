@@ -1,0 +1,13 @@
+{
+    "name": "kividb-database-ts",
+    "private": true,
+    "main": "index.ts",
+    "devDependencies": {
+        "@types/node": "^20.0.0",
+        "typescript": "^5.0.0"
+    },
+    "dependencies": {
+        "@pulumi/pulumi": "^3.0.0",
+        "@kividbio/pulumi": "*"
+    }
+}

@@ -1,0 +1,3 @@
+name: kividb-database-ts
+runtime: nodejs
+description: Create one KiviDB Cloud database with the @kividbio/pulumi SDK.

@@ -1,0 +1,6 @@
+name: kividb-database-py
+runtime:
+  name: python
+  options:
+    virtualenv: venv
+description: Create one KiviDB Cloud database with the pulumi_kividb SDK.

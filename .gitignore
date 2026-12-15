@@ -1,0 +1,33 @@
+# Build output
+**/bin/
+**/obj/
+**/dist/
+**/nuget/
+.make/
+.pulumi/
+
+# Language toolchains
+**/node_modules/
+yarn.lock
+package-lock.json
+sdk/python/venv/
+**/__pycache__/
+*.egg-info/
+**/version.txt
+**/pulumiManifest.go
+provider/**/schema-embed.json
+
+# Local Pulumi state and stack config (examples use a throwaway local backend)
+Pulumi.*.yaml
+.pulumi-state/
+
+# Editors / OS
+.idea/
+.vscode/
+*.iml
+*.sln
+.DS_Store
+
+go.work
+go.work.sum
+.venv-build/
