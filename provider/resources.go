@@ -63,11 +63,6 @@ func Provider() tfbridge.ProviderInfo {
 		Repository:        "https://github.com/kividbio/pulumi-kividb",
 		// The upstream module is github.com/kividbio/terraform-provider-kividb.
 		GitHubOrg: "kividbio",
-		// TEMPORARY, with the replace in go.mod: `go mod download` cannot locate
-		// a replaced module, so tfgen reads the upstream docs from the same local
-		// checkout. Relative to the repository root, where tfgen runs. Delete
-		// together with the replace.
-		UpstreamRepoPath: "../tfp-shim",
 		MetadataInfo:     tfbridge.NewProviderMetadata(metadata),
 		Config: map[string]*tfbridge.SchemaInfo{
 			// The Terraform provider reads the same variables itself when the

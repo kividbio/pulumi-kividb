@@ -7,19 +7,6 @@ It is built from the [KiviDB Terraform provider](https://github.com/kividbio/ter
 with the [Pulumi Terraform bridge](https://github.com/pulumi/pulumi-terraform-bridge), so every
 resource and data source there exists here with the same arguments, behaviour and limits.
 
-> **Temporary build note.** `provider/go.mod` currently points the bridge at a local checkout of
-> the Terraform provider:
->
-> ```
-> replace github.com/kividbio/terraform-provider-kividb => ../../tfp-shim
-> ```
->
-> (relative to `provider/`, so the checkout sits next to this repository as `../tfp-shim`). It
-> carries the small exported `shim` package the bridge needs, which is not in a Terraform provider
-> release yet. Once a release containing `shim/` is tagged, the replace is dropped and the
-> `require` is bumped to that release. Until then, building needs that checkout, and CI checks out
-> the `feat/bridge-shim` branch of the Terraform provider into the same place.
-
 ## Installing
 
 ### Node.js (JavaScript/TypeScript)

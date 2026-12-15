@@ -13,36 +13,22 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # TEMPORARY: provider/go.mod replaces terraform-provider-kividb with
-  # ../../tfp-shim until a release containing shim/ is tagged. Delete this,
-  # the tfp-shim checkout and the `path:` lines below once the replace goes.
-  TFP_SHIM_REF: feat/bridge-shim
   PULUMI_CONVERT: "0"
 
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    defaults:
-      run:
-        working-directory: pulumi-kividb
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: pulumi-kividb
-          persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: kividbio/terraform-provider-kividb
-          ref: ${{ env.TFP_SHIM_REF }}
-          path: tfp-shim
           persist-credentials: false
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: pulumi-kividb/provider/go.mod
+          go-version-file: provider/go.mod
           cache-dependency-path: |
-            pulumi-kividb/provider/go.sum
-            pulumi-kividb/sdk/go.sum
+            provider/go.sum
+            sdk/go.sum
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
