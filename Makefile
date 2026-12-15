@@ -19,7 +19,12 @@ LDFLAGS := -s -w -X $(PROJECT)/$(VERSION_PATH)=$(PROVIDER_VERSION)
 # PULUMI_CONVERT=1 converts the upstream HCL examples with `pulumi convert`
 # (needs the terraform converter plugin); 0 uses the bridge's built-in one.
 PULUMI_CONVERT ?= 0
-GEN_ENVS := PULUMI_CONVERT=$(PULUMI_CONVERT) PULUMI_MISSING_DOCS_ERROR=false
+# Doc examples that use other providers' resources (aws, local, terraform) are
+# converted with those plugins' mappings. Letting the converter download them
+# mid-run made the output differ from run to run, so install these exact
+# versions first (make converter_plugins) and never download during generation.
+GEN_ENVS := PULUMI_CONVERT=$(PULUMI_CONVERT) PULUMI_MISSING_DOCS_ERROR=false \
+	PULUMI_DISABLE_AUTOMATIC_PLUGIN_ACQUISITION=true
 
 # SDKs are generated from the committed schema with `pulumi package gen-sdk`
 # (the path the upstream boilerplate is migrating to). The bridge's own
@@ -27,7 +32,7 @@ GEN_ENVS := PULUMI_CONVERT=$(PULUMI_CONVERT) PULUMI_MISSING_DOCS_ERROR=false
 # subdirectories, so it is not used here.
 GEN_SDK := pulumi package gen-sdk $(SCHEMA) -o sdk --language
 
-.PHONY: all tfgen schema provider generate_sdks build_sdks \
+.PHONY: all converter_plugins tfgen schema provider generate_sdks build_sdks \
 	generate_nodejs generate_python generate_go generate_dotnet \
 	build_nodejs build_python build_go build_dotnet test_provider clean
 
@@ -36,8 +41,13 @@ all: schema provider generate_sdks build_sdks
 bin/$(CODEGEN):
 	cd provider && go build -o $(WORKING_DIR)/bin/$(CODEGEN) -ldflags "$(LDFLAGS)" ./cmd/$(CODEGEN)
 
+converter_plugins:
+	pulumi plugin install resource aws 7.58.0
+	pulumi plugin install resource local 0.1.6
+	pulumi plugin install resource terraform 6.2.0
+
 tfgen: schema
-schema: bin/$(CODEGEN)
+schema: bin/$(CODEGEN) converter_plugins
 	$(GEN_ENVS) ./bin/$(CODEGEN) schema --out provider/cmd/$(PROVIDER)
 
 provider:

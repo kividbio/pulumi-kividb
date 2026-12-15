@@ -26,9 +26,9 @@ namespace KiviDB.Pulumi
         /// const kividb2 = kividb.getTlsCaCertificate({
         ///     instanceId: kividb_instance.cache.id,
         /// });
-        /// const kividbCa = new local.index.Local_file("kividbCa", {
+        /// const kividbCa = new local.File("kividbCa", {
         ///     filename: `${path.module}/kividb-ca.pem`,
-        ///     content: kividb2.certificatePem,
+        ///     content: kividb2.then(kividb =&gt; kividb2.certificatePem),
         /// });
         /// ```
         /// ```python
@@ -159,9 +159,9 @@ namespace KiviDB.Pulumi
         /// const kividb2 = kividb.getTlsCaCertificate({
         ///     instanceId: kividb_instance.cache.id,
         /// });
-        /// const kividbCa = new local.index.Local_file("kividbCa", {
+        /// const kividbCa = new local.File("kividbCa", {
         ///     filename: `${path.module}/kividb-ca.pem`,
-        ///     content: kividb2.certificatePem,
+        ///     content: kividb2.then(kividb =&gt; kividb2.certificatePem),
         /// });
         /// ```
         /// ```python
@@ -292,9 +292,9 @@ namespace KiviDB.Pulumi
         /// const kividb2 = kividb.getTlsCaCertificate({
         ///     instanceId: kividb_instance.cache.id,
         /// });
-        /// const kividbCa = new local.index.Local_file("kividbCa", {
+        /// const kividbCa = new local.File("kividbCa", {
         ///     filename: `${path.module}/kividb-ca.pem`,
-        ///     content: kividb2.certificatePem,
+        ///     content: kividb2.then(kividb =&gt; kividb2.certificatePem),
         /// });
         /// ```
         /// ```python

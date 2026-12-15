@@ -1,0 +1,80 @@
+name: release
+
+# A v* tag builds the provider plugin for each platform and publishes it as a
+# GitHub release; Pulumi downloads the plugin from there (the SDKs point at
+# github://api.github.com/kividbio/pulumi-kividb). The Go SDK is released by
+# the matching sdk/vX.Y.Z tag, which needs no build.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      id-token: write # npm provenance
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: The tagged commit is on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: provider/go.mod
+          cache-dependency-path: provider/go.sum
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Build the plugin for each platform
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          ldflags="-s -w -X github.com/kividbio/pulumi-kividb/provider/pkg/version.Version=${version}"
+          mkdir -p dist
+          for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64 windows/arm64; do
+            os="${target%/*}"; arch="${target#*/}"
+            exe="pulumi-resource-kividb"; [ "$os" = windows ] && exe="$exe.exe"
+            work="build/$os-$arch"; mkdir -p "$work"
+            (cd provider && CGO_ENABLED=0 GOOS="$os" GOARCH="$arch" \
+              go build -trimpath -ldflags "$ldflags" -o "../$work/$exe" ./cmd/pulumi-resource-kividb)
+            cp LICENSE README.md "$work/"
+            tar -czf "dist/pulumi-resource-kividb-${GITHUB_REF_NAME}-${os}-${arch}.tar.gz" -C "$work" .
+          done
+          (cd dist && sha256sum *.tar.gz > "pulumi-kividb_${version}_checksums.txt")
+          ls -l dist
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="## ${version}" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
+          test -s notes.md || { echo "CHANGELOG.md has no '## ${version}' section"; exit 1; }
+          gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+
+      # After the GitHub release, so the plugin the package asks for exists.
+      - name: Publish @kividbio/pulumi to npm
+        if: env.NPM_TOKEN != ''
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          make PROVIDER_VERSION="${GITHUB_REF_NAME#v}" build_nodejs
+          cd sdk/nodejs/bin
+          npm publish --access public --provenance

@@ -42,7 +42,7 @@ import * as utilities from "./utilities";
  *     allowedPrincipals: ["arn:aws:iam::123456789012:root"],
  *     publicAccessBlocked: false,
  * });
- * const kividb2 = new aws.index.Aws_vpc_endpoint("kividb", {
+ * const kividb2 = new aws.ec2.VpcEndpoint("kividb", {
  *     vpcId: _var.vpc_id,
  *     serviceName: orders.serviceName,
  *     vpcEndpointType: "Interface",
