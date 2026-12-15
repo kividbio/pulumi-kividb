@@ -19,15 +19,19 @@ go get github.com/kividbio/pulumi-kividb/sdk@v0.1.0
 import "github.com/kividbio/pulumi-kividb/sdk/go/kividb"
 ```
 
-### TypeScript/JavaScript, Python and .NET
+### TypeScript/JavaScript
 
-The npm (`@kividbio/pulumi`), PyPI (`pulumi_kividb`) and NuGet (`KiviDB.Pulumi`) packages are not
-published yet. Until they are, build the SDK from this repository at the release tag, with the
-version set so it asks for the matching plugin (see [Building](#building) for requirements):
+```bash
+npm install @kividbio/pulumi
+```
+
+### Python and .NET
+
+The PyPI (`pulumi_kividb`) and NuGet (`KiviDB.Pulumi`) packages are not published yet. Until
+they are, build the SDK from this repository at the release tag, with the version set so it asks for the matching plugin (see [Building](#building) for requirements):
 
 ```bash
 git clone --branch v0.1.0 https://github.com/kividbio/pulumi-kividb && cd pulumi-kividb
-make PROVIDER_VERSION=0.1.0 build_nodejs   # then: npm install /path/to/pulumi-kividb/sdk/nodejs/bin
 make PROVIDER_VERSION=0.1.0 build_python   # then: pip install sdk/python/bin/dist/*.whl
 make PROVIDER_VERSION=0.1.0 build_dotnet   # then reference sdk/dotnet from your project
 ```
